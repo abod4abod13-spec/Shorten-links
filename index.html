@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز الخدمات السريعة والاختصار</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; padding: 20px; text-align: center; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #38bdf8; margin-bottom: 10px; font-size: 2rem; }
+        p { color: #94a3b8; margin-bottom: 20px; }
+        
+        /* قسم الاختصار */
+        .shortener-box { background: #1e293b; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); margin-bottom: 30px; }
+        input[type="text"] { width: 70%; padding: 12px; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: #fff; margin-bottom: 10px; outline: none; }
+        button, .direct-btn { padding: 12px 25px; border: none; border-radius: 8px; background: #22c55e; color: #fff; font-weight: bold; cursor: pointer; transition: 0.3s; text-decoration: none; display: inline-block; }
+        button:hover, .direct-btn:hover { background: #16a34a; transform: translateY(-2px); }
+        .result-box { margin-top: 15px; word-break: break-all; color: #38bdf8; font-weight: bold; }
+
+        /* زر الرابط المباشر */
+        .direct-section { background: linear-gradient(135deg, #6366f1, #a855f7); padding: 20px; border-radius: 12px; margin-bottom: 30px; }
+        .direct-btn { background: #fff; color: #0f172a; margin-top: 10px; }
+        .direct-btn:hover { background: #f1f5f9; }
+
+        /* شبكة البانرات الإعلانية */
+        .ads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px; }
+        .ad-card { background: #1e293b; padding: 10px; border-radius: 8px; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .ad-card img { max-width: 100%; height: auto; border-radius: 6px; }
+        
+        .header-ad, .footer-ad { margin: 20px 0; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- بانر علوي رئيسي 728x90 -->
+    <div class="header-ad">
+        <a href="https://shrinkme.io/ref/Abdullah070788" target="_blank">
+            <img src="https://shrinkme.io/banners/ref/728x90GIF.gif" alt="Earn Money" />
+        </a>
+    </div>
+
+    <h1>أداة اختصار الروابط والسيرفرات السريعة 🚀</h1>
+    <p>ادخل رابطك في الأسفل لتحويله واختصاره فوراً بحماية عالية!</p>
+
+    <!-- قسم الأداة المربوطة بالـ API الخاص بك -->
+    <div class="shortener-box">
+        <input type="text" id="longUrl" placeholder="ضع الرابط الأصلي هنا (مثال: https://google.com)">
+        <button onclick="shortenLink()">اختصار الرابط الآن</button>
+        <div class="result-box" id="shortResult"></div>
+    </div>
+
+    <!-- قسم الرابط المباشر (Direct Link) -->
+    <div class="direct-section">
+        <h2>🔥 رابط تحميل وحماية مباشر</h2>
+        <p>اضغط على الزر أدناه للانتقال المباشر وتخطي الانتظار</p>
+        <a href="https://shrinkme.click/eerzsexv45185" target="_blank" class="direct-btn">اضغط هنا للانتقال المباشر ⚡</a>
+    </div>
+
+    <!-- شبكة الإعلانات والبانرات المتنوعة -->
+    <h2>📢 عروض واستضافات ممتازة</h2>
+    <div class="ads-grid">
+        <div class="ad-card">
+            <a href="https://shrinkme.io/ref/Abdullah070788" target="_blank">
+                <img src="https://shrinkme.io/banners/ref/336x280.png" alt="Ad 336x280" />
+            </a>
+        </div>
+        <div class="ad-card">
+            <a href="https://shrinkme.io/ref/Abdullah070788" target="_blank">
+                <img src="https://shrinkme.io/banners/ref/300x250.png" alt="Ad 300x250" />
+            </a>
+        </div>
+        <div class="ad-card">
+            <a href="https://shrinkme.io/ref/Abdullah070788" target="_blank">
+                <img src="https://shrinkme.io/banners/ref/300x600.png" alt="Ad 300x600" />
+            </a>
+        </div>
+        <div class="ad-card">
+            <a href="https://shrinkme.io/ref/Abdullah070788" target="_blank">
+                <img src="https://shrinkme.io/banners/ref/250x250.png" alt="Ad 250x250" />
+            </a>
+        </div>
+    </div>
+
+    <!-- بانر سفلي عريض 970x250 -->
+    <div class="footer-ad">
+        <a href="https://shrinkme.io/ref/Abdullah070788" target="_blank">
+            <img src="https://shrinkme.io/banners/ref/970x250.png" style="max-width:100%; height:auto;" alt="Banner 970x250" />
+        </a>
+    </div>
+
+</div>
+
+<!-- سكربت الـ API للارتباط التلقائي -->
+<script>
+async function shortenLink() {
+    const longUrl = document.getElementById('longUrl').value;
+    const resultDiv = document.getElementById('shortResult');
+    const apiToken = 'ccb80c6c22b6a2b843fc463d03c2f6415e189c31';
+
+    if (!longUrl) {
+        resultDiv.innerHTML = "⚠️ يرجى إدخال رابط أولاً!";
+        return;
+    }
+
+    resultDiv.innerHTML = "جاري اختصار الرابط...";
+
+    try {
+        const apiUrl = `https://shrinkme.io/api?api=${apiToken}&url=${encodeURIComponent(longUrl)}&format=text`;
+        
+        // جلب النتيجة من الـ API
+        const response = await fetch(apiUrl);
+        const data = await response.text();
+
+        if (data) {
+            resultDiv.innerHTML = `تم الاختصار بنجاح: <br><a href="${data}" target="_blank" style="color: #22c55e;">${data}</a>`;
+        } else {
+            resultDiv.innerHTML = "حدث خطأ أثناء اختصار الرابط.";
+        }
+    } catch (error) {
+        // في حال وجود تقييد CORS من المتصفح مباشرة، يتم توجيه الرابط للـ API السريع
+        const fallbackUrl = `https://shrinkme.io/st?api=${apiToken}&url=${encodeURIComponent(longUrl)}`;
+        resultDiv.innerHTML = `الرابط المختصر جاهز: <br><a href="${fallbackUrl}" target="_blank" style="color: #22c55e;">${fallbackUrl}</a>`;
+    }
+}
+</script>
+
+</body>
+</html>
